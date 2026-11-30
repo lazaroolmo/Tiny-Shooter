@@ -1,0 +1,35 @@
+using UnityEngine;
+
+public class Coin : MonoBehaviour
+{
+    [SerializeField] float rotationSpeed = 90f;
+    [SerializeField] int coinValue = 1;
+
+    private LevelManager levelManager;
+    private bool collected = false;
+
+    void Start()
+    {
+        levelManager = FindAnyObjectByType<LevelManager>();
+    }
+
+    void Update()
+    {
+        transform.Rotate(0f, rotationSpeed * Time.deltaTime, 0f);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (!collected && other.CompareTag("Player"))
+        {
+            collected = true;
+
+            if (levelManager != null)
+            {
+                levelManager.AddCoin(coinValue);
+            }
+
+            Destroy(gameObject);
+        }
+    }
+}
