@@ -26,6 +26,7 @@ public class EnemyBullet : MonoBehaviour
         // IGNORA LOS TRIGGER Y A SU PROPIO COLLIDER
         if (!other.CompareTag("Enemy") && !other.isTrigger)
         {
+            // SI LE DA AL Player
             if (other.CompareTag("Player"))
             {
                 PlayerHealth playerHealth = other.GetComponent<PlayerHealth>();
@@ -36,7 +37,7 @@ public class EnemyBullet : MonoBehaviour
                 Debug.Log("¡El enemigo te ha dado!");
             }
 
-            Destroy(gameObject);
+            Destroy(gameObject); // DESTRUYE LA BALA CON EL CHOQUE
         }
     }
 }

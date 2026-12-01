@@ -15,21 +15,23 @@ public class EnemyPortal : MonoBehaviour
 
     void Start()
     {
-        StartCoroutine(SpawnRoutine());
+        StartCoroutine(SpawnRoutine()); // ASÍ ES INDEPENDIENTE, NO NECESITA Update
     }
 
     IEnumerator SpawnRoutine()
     {
         while (true)
         {
-            yield return new WaitForSeconds(spawnInterval);
+            yield return new WaitForSeconds(spawnInterval); // TIEMPO INICIAL DE DESCANSO
 
             // BORRA DE LA LISTA LOS ENEMIGOS DESTRUIDOS
-            activeEnemies.RemoveAll(enemy => enemy == null);
+            activeEnemies.RemoveAll(enemy => enemy == null); // RECORRE ELEMENTO A ELEMENTO
 
             if (activeEnemies.Count < maxActiveEnemies)
             {
+                // INSTANCIA UN NUEVO ENEMIGO
                 GameObject newEnemy = Instantiate(enemyPrefab, spawnPoint.position, spawnPoint.rotation);
+                // LO SUMA A LA LISTA
                 activeEnemies.Add(newEnemy);
             }
         }

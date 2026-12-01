@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -73,11 +72,11 @@ public class PlayerInputController : MonoBehaviour
             // PLANO MATEMÁTICO HORIZONTAL JUSTO A LA ALTURA Y ACTUAL DEL PLAYER
             Plane aimPlane = new Plane(Vector3.up, transform.position);
 
-            if (aimPlane.Raycast(ray, out float distance))
+            if (aimPlane.Raycast(ray, out float distance)) // DISTANCIA HASTA LLEGAR A ESE PUNTO
             {
-                Vector3 targetPoint = ray.GetPoint(distance);
+                Vector3 targetPoint = ray.GetPoint(distance); // OBTIENE EL PUNTO EXACTO 3D
                 targetPoint.y = transform.position.y;
-                transform.LookAt(targetPoint);
+                transform.LookAt(targetPoint); // FUERZA LA ALTURA DEL APUNTAMIENTO
             }
         }
     }

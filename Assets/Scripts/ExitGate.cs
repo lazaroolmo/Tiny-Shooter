@@ -13,44 +13,46 @@ public class ExitGate : MonoBehaviour
 
     void Start()
     {
+        // LOCALIZA EL LevelManager
         levelManager = FindAnyObjectByType<LevelManager>();
 
+        // SI EN EL INSPECTOR NO ESTÁN VACÍOS
         if (gateRenderer != null && lockedMaterial != null)
         {
-            gateRenderer.material = lockedMaterial;
+            gateRenderer.material = lockedMaterial; // ASIGNA EL MATERIAL
         }
 
         if (blockingCollider != null)
         {
-            blockingCollider.enabled = true;
+            blockingCollider.enabled = true; // BLOQUEA FÍSICAMENTE PARA QUE EL Player NO SALGA ANTES DE TIEMPO
         }
     }
 
     public void OpenGate()
     {
-        if (isOpen) return;
+        if (isOpen) return; // POR SI YA ESTÁ ABIERTA Y ALGUIEN PISA EL INTERRUPTOR
 
-        isOpen = true;
+        isOpen = true; // ABRE LA PUERTA
 
         if (gateRenderer != null && openMaterial != null)
         {
-            gateRenderer.material = openMaterial;
+            gateRenderer.material = openMaterial; // ASIGNA EL MATERIAL
         }
 
         if (blockingCollider != null)
         {
-            blockingCollider.enabled = false;
+            blockingCollider.enabled = false; // QUITA EL BLOQUEO FÍSICO
         }
 
         if (levelManager != null)
         {
-            levelManager.NotifyGateOpened();
+            levelManager.NotifyGateOpened(); // NOTIFICA DE LA APERTURA
         }
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other) // AL CHOCAR CON LA PUERTA
     {
-        if (!other.CompareTag("Player")) return;
+        if (!other.CompareTag("Player")) return; // SI NO ES EL JUGADOR, NO HACE NADA
 
         if (isOpen && !levelCompleted)
         {
@@ -60,7 +62,7 @@ public class ExitGate : MonoBehaviour
                 levelManager.CompleteLevel();
             }
         }
-        else if (!isOpen)
+        else if (!isOpen) 
         {
             Debug.Log("Puerta cerrada. Recoge las monedas y activa el interruptor.");
         }

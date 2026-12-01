@@ -14,6 +14,6 @@ public class BarController : MonoBehaviour
     public void UpdateBar(float points)
     {
         // points SON LAS VIDAS REALES QUE LE QUEDAN
-        bar.value = points / maxValue;
+        bar.value = points / maxValue; // NORMALIZA EN UN RANGO DE 0 A 1
     }
 }

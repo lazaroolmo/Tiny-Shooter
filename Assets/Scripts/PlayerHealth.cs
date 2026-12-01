@@ -22,7 +22,7 @@ public class PlayerHealth : MonoBehaviour
 
         if (lives == 0) // SI TE QUEDAS SIN VIDAS
         {
-            RestartLevel();
+            RestartLevel(); // REINICIO DE NIVEL
             Debug.Log("¡Sin vidas! Game Over.");
         }
     }

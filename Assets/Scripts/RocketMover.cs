@@ -37,7 +37,7 @@ public class RocketMover : MonoBehaviour
                     enemyHealth.TakeDamage(1);
                 }
             } 
-            Destroy(gameObject);
+            Destroy(gameObject); // DESTRUYE CON EL CHOQUE
         }
     }
 }

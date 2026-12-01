@@ -7,7 +7,9 @@ public class DeathZone : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            // ASIGNA A LA VARIABLE LA ESCENA ACTUAL
             int currentScene = SceneManager.GetActiveScene().buildIndex;
+            // LOADEA LA ESCENA DE LA VARIABLE
             SceneManager.LoadScene(currentScene);
         }
     }

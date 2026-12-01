@@ -14,34 +14,34 @@ public class GateSwitch : MonoBehaviour
     {
         levelManager = FindAnyObjectByType<LevelManager>();
 
-        if (buttonRenderer != null && inactiveMaterial != null)
+        if (buttonRenderer != null && inactiveMaterial != null) // SI TIENE ASIGNADO EN EL INSPECTOR EL BOTÓN
         {
-            buttonRenderer.material = inactiveMaterial;
+            buttonRenderer.material = inactiveMaterial; // LE ASIGNA EL MATERIAL DE INACTIVO AL INICIO
         }
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (isActivated || !other.CompareTag("Player")) return;
+        if (isActivated || !other.CompareTag("Player")) return; // NO HACE NADA
 
         if (levelManager != null && levelManager.IsChallengeCompleted())
         {
-            isActivated = true;
+            isActivated = true; // ACTIVA EL INTERRUPTOR
 
-            if (buttonRenderer != null)
+            if (buttonRenderer != null) // SI HAY BOTÓN FÍSICO
             {
                 if (activatedMaterial != null)
                 {
-                    buttonRenderer.material = activatedMaterial;
+                    buttonRenderer.material = activatedMaterial; // ASIGNA EL MATERIAL ACTIVADO
                 }
 
-                // Efecto visual de botón pulsado (se hunde ligeramente)
+                // EFECTO VISUAL DE HUNDIMIENTO DE BOTÓN
                 buttonRenderer.transform.localPosition = new Vector3(0f, 0.14f, 0f);
             }
 
             if (targetGate != null)
             {
-                targetGate.OpenGate();
+                targetGate.OpenGate(); // LLAMA A ABRIR LA PUERTA
             }
         }
         else
